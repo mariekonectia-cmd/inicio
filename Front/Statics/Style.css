@@ -1,0 +1,107 @@
+/* 1. Definimos la animación de movimiento */
+@keyframes desplazamientoDegradado {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+.hero-header {
+    /* Fondo con el degradado original */
+    background: linear-gradient(-45deg, #0072ff, #aeff00, #ff0073, #00c6ff);
+    
+    /* TRUCO: Hacemos el fondo 4 veces más grande para que tenga espacio para moverse */
+    background-size: 400% 400%;
+    
+    /* Aplicamos la animación: nombre, duración, suavizado e infinito */
+    animation: desplazamientoDegradado 15s ease infinite;
+
+    /* Mantener el diseño anterior */
+    min-height: 40vh;
+    display: flex;
+    flex-direction: column; /* Para alinear título y subtítulo */
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 20px;
+    border-bottom-left-radius: 50% 20%;
+    border-bottom-right-radius: 50% 20%;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+.hero-header h1 {
+    color: white;
+    font-size: 3.5rem;
+    font-family: 'Arial', sans-serif;
+    margin: 0;
+    text-shadow: 2px 2px 10px rgba(0,0,0,0.3);
+}
+/* Contenedor para controlar la posición */
+.logo-contenedor {
+    margin-bottom: 20px; /* Espacio entre el logo y el título */
+    animation: flotar 3s ease-in-out infinite; /* Un toque extra de movimiento */
+}
+
+.logo-principal {
+    width: 120px;       /* Ajusta el tamaño según tu logo */
+    height: auto;       /* Mantiene la proporción */
+    filter: drop-shadow(0 5px 15px rgba(0,0,0,0.3)); /* Sombra para que resalte */
+    transition: transform 0.3s ease;
+}
+
+/* Efecto al pasar el ratón */
+.logo-principal:hover {
+    transform: scale(1.1) rotate(5deg);
+    cursor: pointer;
+}
+
+/* Animación sutil de "flotado" */
+@keyframes flotar {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+/* Animación del fondo */
+@keyframes desplazamientoDegradado {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+.hero-header {
+    background: linear-gradient(-45deg, #0072ff, #aeff00, #ff0073, #00c6ff);
+    background-size: 400% 400%;
+    animation: desplazamientoDegradado 15s ease infinite;
+    
+    padding: 60px 20px;
+    text-align: center;
+    color: white;
+    font-family: Arial, sans-serif;
+    
+    /* La curva que querías */
+    border-bottom-left-radius: 50% 20%;
+    border-bottom-right-radius: 50% 20%;
+}
+
+.contenedor-form {
+    max-width: 400px;
+    margin: -50px auto 20px; /* Sube un poco el form sobre la curva */
+    background: white;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+}
+
+.campo { margin-bottom: 15px; }
+.campo label { display: block; margin-bottom: 5px; font-weight: bold; }
+.campo input { width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 5px; }
+
+#btn-enviar {
+    width: 100%;
+    padding: 12px;
+    background: #0072ff;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+}

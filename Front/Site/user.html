@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Perfil de Usuario</title>
+    <link rel="stylesheet" href="../Statics/style.css">
+</head>
+<body>
+    <header class="cabecera-azul">
+        <h1>Panel de Usuario</h1>
+    </header>
+
+    <main>
+        <div class="card-perfil">
+            <h2>Bienvenido, <span id="nombre-display"></span></h2>
+            <p><strong>Tu correo registrado es:</strong> <span id="email-display"></span></p>
+            <button onclick="window.location.href='index.html'">Cerrar sesión (Volver)</button>
+        </div>
+    </main>
+
+    <script>
+        // Este pequeño script lee los datos al cargar la página
+        document.addEventListener('DOMContentLoaded', () => {
+            // Recuperamos los datos de la "memoria" del navegador
+            const nombreGuardado = localStorage.getItem('usuarioNombre');
+            const emailGuardado = localStorage.getItem('usuarioEmail');
+
+            // Los inyectamos en el HTML
+            if (nombreGuardado && emailGuardado) {
+                document.getElementById('nombre-display').textContent = nombreGuardado;
+                document.getElementById('email-display').textContent = emailGuardado;
+            } else {
+                // Si alguien intenta entrar sin registrarse, lo devolvemos
+                alert("No hay datos de usuario. Por favor, regístrate.");
+                window.location.href = 'index.html';
+            }
+        });
+    </script>
+</body>
+</html>
+
